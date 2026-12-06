@@ -11,13 +11,14 @@ public partial class MainPage : ContentPage
 
 	private void OnCounterClicked(object? sender, EventArgs e)
 	{
-		count++;
-
-		if (count == 1)
-			CounterBtn.Text = $"Clicked {count} time";
-		else
-			CounterBtn.Text = $"Clicked {count} times";
-
-		SemanticScreenReader.Announce(CounterBtn.Text);
+		if(EntNombre.Text=="")
+		{
+			LBSaludo.Text = "Escribe tu nombre";
+			return;
+		}else{
+			String nombre = EntNombre.Text;
+			LBSaludo.Text = "Hola " + nombre;
+			return;
+		}
 	}
 }
